@@ -4,52 +4,100 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2A STUDIO — Mobil Oyunlar</title>
-<meta name="description" content="2A STUDIO, Android için mobil oyunlar geliştiren bağımsız bir oyun stüdyosudur.">
+<meta name="description" content="2A STUDIO, Android için renkli mobil oyunlar geliştiren bağımsız bir oyun stüdyosudur: Van Jam, Quackbound ve Money Stack Tycoon.">
+<meta name="theme-color" content="#0040fe">
+<meta property="og:title" content="2A STUDIO — Mobil Oyunlar">
+<meta property="og:description" content="2A STUDIO, Android için renkli mobil oyunlar geliştiren bağımsız bir oyun stüdyosudur: Van Jam, Quackbound ve Money Stack Tycoon.">
+<meta property="og:image" content="https://aliayanoglu00-source.github.io/2a-studio/img/og.jpg">
+<meta property="og:url" content="https://aliayanoglu00-source.github.io/2a-studio/">
 <link rel="icon" href="logo.png">
 <link rel="stylesheet" href="style.css">
+<link rel="preload" as="font" type="font/woff2" href="fonts/montserrat-latin.woff2" crossorigin>
+<script>
+{
+  let l; try { l = localStorage.getItem('dil'); } catch {}
+  if (!l) l = (navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en';
+  document.documentElement.dataset.l = document.documentElement.lang = l;
+}
+</script>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <a href="index.html"><img src="logo.png" alt="2A STUDIO logosu"></a>
-    <h1><a href="index.html">2A STUDIO</a></h1>
-    <nav>
-      <a href="index.html">Oyunlar</a>
-      <a href="privacy.html">Gizlilik</a>
-    </nav>
-  </header>
-
+<header class="top band">
+  <nav class="in">
+    <a class="home" href="index.html"><img src="logo.png" width="44" height="44" alt=""><span>2A STUDIO</span></a>
+    <a href="#oyunlar"><span class="t" lang="tr">Oyunlar</span><span class="e" lang="en">Games</span></a>
+    <a href="privacy.html"><span class="t" lang="tr">Gizlilik</span><span class="e" lang="en">Privacy</span></a>
+    <a href="#iletisim"><span class="t" lang="tr">İletişim</span><span class="e" lang="en">Contact</span></a>
+    <button id="dil" type="button"><span class="t" lang="en" aria-label="Switch to English">EN</span><span class="e" lang="tr" aria-label="Türkçeye geç">TR</span></button>
+  </nav>
+</header>
+<main>
   <section class="hero">
-    <img src="logo.png" alt="">
-    <p>Android için eğlenceli mobil oyunlar geliştiren bağımsız oyun stüdyosu.<br>
-    <span class="lang">Independent studio making mobile games for Android.</span></p>
+    <picture>
+      <source media="(max-width:640px)" srcset="img/hero-square.webp" width="1000" height="1000">
+      <img src="img/hero-wide.webp" width="2000" height="667" alt="2A STUDIO" fetchpriority="high">
+    </picture>
+    <div class="band">
+      <h1><span class="t" lang="tr">Android için renkli mobil oyunlar yapan bağımsız bir stüdyoyuz.</span><span class="e" lang="en">We are an independent studio making colourful mobile games for Android.</span></h1>
+      <a class="btn" href="#oyunlar"><span class="t" lang="tr">Oyunlarımızı gör</span><span class="e" lang="en">See our games</span></a>
+    </div>
+  </section>
+  <div id="oyunlar"></div>
+  <section class="game band van" id="vanjam">
+    <div class="in">
+      <div class="copy">
+        <img class="logo" src="img/vanjam-logo.webp" alt="Van Jam" loading="lazy">
+        <h2><span class="t" lang="tr">Kolileri renklerine göre kamyonetlere yükle</span><span class="e" lang="en">Load every parcel into the van of its colour</span></h2>
+        <p><span class="t" lang="tr">Koliye dokun, aynı renkteki kamyonete gitsin. Kamyonet dolunca yola çıkar. Sıra gelmeyen koliler rafta bekler; raf dolarsa bölüm biter.</span><span class="e" lang="en">Tap a parcel and it goes to the van of the same colour. Full vans drive off. Parcels with no van wait on the shelf, and if the shelf fills up the level is over.</span></p>
+        <ul class="facts"><li><b>100+</b><span class="t" lang="tr">bölüm</span><span class="e" lang="en">levels</span></li><li><b>5</b><span class="t" lang="tr">yerlik raf</span><span class="e" lang="en">shelf slots</span></li><li><b>6</b><span class="t" lang="tr">dil</span><span class="e" lang="en">languages</span></li></ul>
+        <p class="soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f8481f" stroke="#0c0c0e" stroke-width="1.6" stroke-linejoin="round" d="M12 1.8l3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.500l-6.300 3.600 1.500-7.100L1.800 9.200l7.200-.8z"/></svg><span class="t" lang="tr">Yakında Google Play'de</span><span class="e" lang="en">Coming soon to Google Play</span></p>
+      </div>
+      <div class="shots"><img src="img/vanjam-1.webp" width="540" height="960" alt="Van Jam: renkli koli sütunları, bant, raf ve kamyonetler" loading="lazy"><img src="img/vanjam-2.webp" width="540" height="960" alt="Van Jam: bölüm sonu ödül ekranı" loading="lazy"></div>
+    </div>
   </section>
 
-  <h2>Oyunlarımız / Our Games</h2>
-  <div class="games">
-    <div class="card">
-      <h3>Money Stack Tycoon</h3>
-      <p>Para yığınlarını toplayıp büyüttüğün hızlı ve eğlenceli bir mobil oyun.</p>
-      <span class="tag">Yakında Google Play'de</span>
+  <section class="game band quack flip" id="quackbound">
+    <div class="in">
+      <div class="copy">
+        <img class="logo" src="img/quackbound-logo.webp" alt="Quackbound" loading="lazy">
+        <h2><span class="t" lang="tr">Kaptan ördeği kaydır, yavruları yuvaya götür</span><span class="e" lang="en">Slide the captain and bring the ducklings home</span></h2>
+        <p><span class="t" lang="tr">Yavrular kaptanın peşine tek sıra dizilir. Çıkmaza girersen sırayı tersine çevir: en arkadaki ördek lider olur ve yeni bir yol açılır.</span><span class="e" lang="en">Ducklings line up behind the captain. Stuck in a dead end? Flip the line: the last duck becomes the leader and a new way opens.</span></p>
+        <ul class="facts"><li><b>3</b><span class="t" lang="tr">bölge</span><span class="e" lang="en">regions</span></li><li><b>18</b><span class="t" lang="tr">gölet</span><span class="e" lang="en">ponds</span></li><li><b>54</b><span class="t" lang="tr">yıldız</span><span class="e" lang="en">stars</span></li></ul>
+        <p class="soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f8481f" stroke="#0c0c0e" stroke-width="1.6" stroke-linejoin="round" d="M12 1.8l3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.500l-6.300 3.600 1.500-7.100L1.800 9.200l7.200-.8z"/></svg><span class="t" lang="tr">Yakında Google Play'de</span><span class="e" lang="en">Coming soon to Google Play</span></p>
+      </div>
+      <div class="shots"><img src="img/quackbound-1.webp" width="540" height="1080" alt="Quackbound: Zümrüt Koyu ana ekranı" loading="lazy"><img src="img/quackbound-2.webp" width="540" height="1080" alt="Quackbound: gölet bulmacası" loading="lazy"></div>
     </div>
-    <div class="card">
-      <h3>Quackbound</h3>
-      <p>Sevimli bir ördeğin maceralarını konu alan mobil oyun.</p>
-      <span class="tag">Yakında Google Play'de</span>
-    </div>
-    <div class="card">
-      <h3>Van Jam</h3>
-      <p>Kolileri renklerine göre kamyonetlere yüklediğin, rafı doldurmadan bitirdiğin bulmaca oyunu.</p>
-      <span class="tag">Yakında Google Play'de</span>
-    </div>
-  </div>
+    <div class="ducks" style="margin-inline:calc(max(5vw,18px) * -1)"><img src="img/ducks.webp" alt="" loading="lazy"></div>
+  </section>
 
-  <h2>İletişim / Contact</h2>
-  <p>Soru, öneri ve destek için: <a href="mailto:2atrade.info@gmail.com">2atrade.info@gmail.com</a></p>
+  <section class="game band money" id="moneystack">
+    <div class="in">
+      <div class="copy">
+        <img class="logo" src="img/moneystack-logo.webp" alt="Money Stack Tycoon" loading="lazy">
+        <h2><span class="t" lang="tr">Küçük bir ofisten dev bir holdinge</span><span class="e" lang="en">From a tiny office to a giant holding</span></h2>
+        <p><span class="t" lang="tr">Masalar aç, çalışanlarını yerleştir, biriken paraları topla ve holdingini büyüt. Oyunu kapatsan da çalışanların kazanmaya devam eder.</span><span class="e" lang="en">Open desks, place your workers, collect the cash and grow your company. Your team keeps earning even while the game is closed.</span></p>
+        <ul class="facts"><li><b>9</b><span class="t" lang="tr">bölümlük kampüs</span><span class="e" lang="en">campus departments</span></li><li><b>2x</b><span class="t" lang="tr">gelir desteği</span><span class="e" lang="en">income boost</span></li></ul>
+        <p class="soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#f8481f" stroke="#0c0c0e" stroke-width="1.6" stroke-linejoin="round" d="M12 1.8l3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.500l-6.300 3.600 1.500-7.100L1.800 9.200l7.200-.8z"/></svg><span class="t" lang="tr">Yakında Google Play'de</span><span class="e" lang="en">Coming soon to Google Play</span></p>
+      </div>
+      <div class="shots three"><img src="img/moneystack-1.webp" width="540" height="960" alt="Money Stack Tycoon: katları açık holding binası" loading="lazy"><img src="img/moneystack-4.webp" width="540" height="960" alt="Money Stack Tycoon: piyasa mini oyunu" loading="lazy"><img src="img/moneystack-2.webp" width="540" height="960" alt="Money Stack Tycoon: kasaya para taşıyan kurye" loading="lazy"></div>
+    </div>
+  </section>
 
-  <footer>
-    © 2026 2A STUDIO · <a href="privacy.html">Gizlilik Politikası / Privacy Policy</a>
-  </footer>
-</div>
+  <section class="mail band" id="iletisim">
+    <h2><span class="t" lang="tr">Bize yaz</span><span class="e" lang="en">Write to us</span></h2>
+    <p><span class="t" lang="tr">Soru, öneri ve destek için e-posta gönderebilirsin.</span><span class="e" lang="en">Send us an email with questions, ideas or support requests.</span></p>
+    <a class="btn" href="mailto:2atrade.info@gmail.com">2atrade.info@gmail.com</a>
+  </section>
+</main>
+<footer class="band"><div class="in"><span>© 2026 2A STUDIO</span><a href="index.html"><span class="t" lang="tr">Ana sayfa</span><span class="e" lang="en">Home</span></a><a href="privacy.html"><span class="t" lang="tr">Gizlilik politikası</span><span class="e" lang="en">Privacy policy</span></a></div></footer>
+<script>
+{
+  const r = document.documentElement;
+  document.getElementById('dil').onclick = () => {
+    r.dataset.l = r.lang = r.dataset.l === 'en' ? 'tr' : 'en';
+    try { localStorage.setItem('dil', r.lang); } catch {}
+  };
+}
+</script>
 </body>
 </html>
