@@ -232,8 +232,11 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
   .vj{padding-inline:10px;border-width:8px}
   .pad{flex:1 0 100%}.pad button{flex:1}
   }
-@media(prefers-reduced-motion:reduce){
-  .rain,.coins,.sparks{display:none}
-  .track,.wheel,.p>img,.hop,.boss.yay,.tray.warn{animation:none!important}
-  .parade{overflow-x:auto}
-}
+/* hareket kapalıyken */
+html:not(.js) :is(.rain,.coins,.sparks){display:none}
+html:not(.js) :is(.track,.wheel,.p>img,.hop,.boss.yay,.tray.warn,.pick a,.msg,.in-v,.pop img,.pond.no){animation:none!important}
+html:not(.js) .parade{overflow-x:auto}
+#hareket{display:none;position:fixed;left:50%;bottom:22px;translate:-50%;z-index:45;min-height:58px;padding:0 28px;border:4px solid var(--black);border-radius:18px;background:#ffd24a;color:var(--black);font:italic 900 18px Montserrat,"Arial Black",sans-serif;box-shadow:-5px 6px 0 var(--black);white-space:nowrap}
+.az #hareket{display:block}
+.kapa,.js .ac{display:none}.js .kapa{display:inline}
+.az.js #hareket{position:static;display:block;translate:none;margin:0 auto 24px;min-height:44px;font-size:15px;border:0;background:var(--cream)}

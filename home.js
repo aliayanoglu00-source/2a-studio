@@ -3,7 +3,7 @@
   const $ = (s, p = document) => p.querySelector(s);
   const $$ = (s, p = document) => [...p.querySelectorAll(s)];
   const L = (tr, en) => root.dataset.l === 'en' ? en : tr;
-  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const calm = !root.classList.contains('js');
   const wait = ms => new Promise(r => setTimeout(r, calm ? 0 : ms));
   const store = {
     get(k) { try { return localStorage.getItem(k); } catch { return null; } },
@@ -42,6 +42,8 @@
   }
   const win = () => beep([523, 659, 784, 1047], 'triangle', .11);
   const quack = () => beep([520, 430], 'sawtooth', .08, .6);
+
+  $('#hareket').onclick = () => { store.set('hareket', calm ? '1' : '0'); scrollTo({ top: 0, behavior: 'instant' }); location.reload(); };
 
   /* geçit töreni */
   const parade = $('.parade');

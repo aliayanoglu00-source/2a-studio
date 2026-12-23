@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://aliayanoglu00-source.github.io/2a-studio/">
 <link rel="icon" href="logo.png">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="home.css?2">
 <link rel="preload" as="font" type="font/woff2" href="fonts/montserrat-latin.woff2" crossorigin>
 <script>
 {
@@ -21,7 +21,15 @@
   document.documentElement.dataset.l = document.documentElement.lang = l;
 }
 </script>
-<script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('js')</script>
+<script>
+{
+  /* cihazda hareket azaltılmışsa sahneler durur; ziyaretçi düğmeyle açabilir */
+  let h; try { h = localStorage.getItem('hareket'); } catch {}
+  const az = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  document.documentElement.classList.toggle('az', az);
+  document.documentElement.classList.toggle('js', !az || h === '1');
+}
+</script>
 </head>
 <body>
 <header class="top band">
@@ -159,7 +167,8 @@
   </div></section>
 </main>
 <footer class="band"><div class="in"><span>© 2026 2A STUDIO</span><a href="index.html"><span class="t" lang="tr">Ana sayfa</span><span class="e" lang="en">Home</span></a><a href="privacy.html"><span class="t" lang="tr">Gizlilik politikası</span><span class="e" lang="en">Privacy policy</span></a><a href="analytics-privacy.html">Analytics Privacy</a><a href="analytics-terms.html">Analytics Terms</a></div></footer>
-<script src="home.js"></script>
-<script src="scroll.js"></script>
+<button id="hareket" type="button"><span class="ac"><span class="t" lang="tr">Animasyonları aç</span><span class="e" lang="en">Turn on animations</span></span><span class="kapa"><span class="t" lang="tr">Animasyonları kapat</span><span class="e" lang="en">Turn off animations</span></span></button>
+<script src="home.js?2"></script>
+<script src="scroll.js?2"></script>
 </body>
 </html>
